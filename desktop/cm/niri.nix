@@ -1,9 +1,12 @@
 { pkgs, ... }:
 
 {
-  programs.niri = {
-    enable = true;
-    useNautilus = true;
+  programs = {
+    niri = {
+      enable = true;
+      useNautilus = true;
+    };
+    kdeconnect.enable = true;
   };
 
   xdg.portal = {
@@ -15,10 +18,10 @@
     ];
   };
 
-  services.gvfs.enable = true;
-  services.gnome.evolution-data-server.enable = true;
-
-  programs.kdeconnect.enable = true;
+  services = {
+    gvfs.enable = true;
+    gnome.evolution-data-server.enable = true;
+  };
 
   hardware.i2c.enable = true;
   boot.kernelModules = [ "i2c-dev" ];
@@ -43,4 +46,3 @@
     kdePackages.kcolorscheme
   ];
 }
-

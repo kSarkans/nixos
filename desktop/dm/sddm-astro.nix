@@ -12,6 +12,8 @@
     ];
     theme = "sddm-astronaut-theme";
   };
-  security.pam.services.sddm.kwallet.enable = false;
-  security.pam.services.sddm.enableGnomeKeyring = true;
+  security = {
+    pam.services.sddm.kwallet.enable = false;
+    pam.services.sddm.enableGnomeKeyring = true;
+  };
 }

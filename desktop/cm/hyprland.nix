@@ -1,16 +1,18 @@
 { pkgs, ... }:
 
 {
-  programs.uwsm.enable = true;
-  programs.hyprland = {
-    enable = true;
-    withUWSM = true;
-    xwayland.enable = true;
+  programs = {
+    uwsm.enable = true;
+    hyprland = {
+      enable = true;
+      withUWSM = true;
+      xwayland.enable = true;
+    };
+    dconf.enable = true;
+    kdeconnect.enable = true;
   };
-
-  programs.kdeconnect.enable = true;
+  services.hypridle.enable = true;
   security.polkit.enable = true;
-
   xdg.portal = {
     enable = true;
     xdgOpenUsePortal = true;
@@ -21,7 +23,10 @@
     ];
     config = {
       hyprland = {
-        default = [ "hyprland" "gnome" ];
+        default = [
+          "hyprland"
+          "gnome"
+        ];
       };
     };
   };
@@ -40,9 +45,6 @@
       Slice = "session.slice";
     };
   };
-
-  services.hypridle.enable = true;
-  programs.dconf.enable = true;
 
   environment.systemPackages = with pkgs; [
     # Necessary

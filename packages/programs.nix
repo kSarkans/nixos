@@ -1,64 +1,85 @@
 { pkgs, unstable, ... }:
 
 {
-  services.emacs = {
-    enable = true;
-    package = pkgs.emacs-pgtk;
+  services = {
+    emacs = {
+      enable = true;
+      package = pkgs.emacs-pgtk;
+    };
   };
 
-  programs.gamemode.enable = true;
-  programs.chromium.enable = true;
-  programs.amnezia-vpn.enable = true;
+  programs = {
+    gamemode.enable = true;
+    chromium.enable = true;
+    amnezia-vpn.enable = true;
+    steam = {
+      enable = true;
+      protontricks.enable = true;
+      extraPackages = with pkgs; [
+        vanilla-dmz
+        bibata-cursors
+        kdePackages.breeze-icons
+      ];
+    };
+    obs-studio = {
+      enable = true;
+      plugins = with pkgs.obs-studio-plugins; [
+        wlrobs
+        obs-backgroundremoval
+        obs-pipewire-audio-capture
+        obs-vaapi
+        obs-gstreamer
+        obs-vkcapture
+      ];
+    };
+  };
 
-  programs.steam = {
-    enable = true;
-    package = pkgs.steamWithMillennium;
-    protontricks.enable = true;
-    extraPackages = with pkgs; [
-      vanilla-dmz
-      bibata-cursors
-      kdePackages.breeze-icons
+  environment = {
+    sessionVariables = {
+      EDITOR = "nvim";
+      VISUAL = "emacs";
+    };
+    systemPackages = with pkgs; [
+      #--------------------------------
+      # Stable
+      #--------------------------------
+
+      # Internet
+      chromium
+      firefox
+      telegram-desktop
+      rocketchat-desktop
+      qbittorrent
+
+      # Multimedia
+      kdePackages.kdenlive
+      yandex-music
+
+      # Development
+      neovide
+      kdePackages.kate
+      opencode
+      opencode-desktop
+      lldb
+      valgrind
+      cloc
+
+      # System
+      alacritty
+      kitty
+      dconf-editor
+
+      # Utilities
+      bazaar
+
+      #--------------------------------
+      # Unstable
+      #--------------------------------
+
+      # Development
+      unstable.neovim
+      unstable.zed-editor
+      unstable.helix
     ];
-  };
-
-  programs.obs-studio = {
-    enable = true;
-    plugins = with pkgs.obs-studio-plugins; [
-      wlrobs
-      obs-backgroundremoval
-      obs-pipewire-audio-capture
-      obs-vaapi
-      obs-gstreamer
-      obs-vkcapture
-    ];
-  };
-
-  environment.systemPackages = with pkgs; [
-    # Stable
-    alacritty
-    kitty
-    cloc
-    neovide
-    lldb
-    chromium
-    telegram-desktop
-    yandex-music
-    rocketchat-desktop
-    valgrind
-    kdePackages.kdenlive
-    dconf-editor
-    kdePackages.kate
-    opencode
-    opencode-desktop
-
-    # Unstable
-    unstable.neovim
-    unstable.zed-editor
-    unstable.helix
-  ];
-
-  environment.sessionVariables = {
-    EDITOR = "nvim";
-    VISUAL = "emacs";
   };
 }
