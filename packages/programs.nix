@@ -64,6 +64,10 @@
       valgrind
       cloc
 
+      # Graphics
+      krita
+      gimp
+
       # System
       alacritty
       kitty

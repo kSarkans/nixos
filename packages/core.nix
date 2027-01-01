@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, unstable, ... }:
 
 {
   nixpkgs.config.allowUnfree = true;
@@ -63,12 +63,12 @@
       git
       pkg-config
       openssl
-      clang-tools
+      unstable.clang-tools
       autoconf
       # Compilers & Languages
-      gcc
-      clang
-      odin
+      unstable.gcc
+      unstable.clang
+      unstable.odin
       rustup
       python3
       dotnet-sdk_10
@@ -76,7 +76,7 @@
       dotnet-aspnetcore_10
       # Build systems
       gnumake
-      xmake
+      unstable.xmake
       ninja
       cmake
       meson
